@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLOCKVERSE - Game</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #87ceeb;
+    font-family: Arial, sans-serif;
+}
+
+#hud {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #171923e8;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    z-index: 10;
+}
+
+#exit {
+    color: white;
+    background: #8058ff;
+    border: 0;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#players {
+    margin-top: 8px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="hud">
+    <h2>BLOCKVERSE</h2>
+    <p>WASD: Move</p>
+    <p>SPACE: Jump</p>
+    <p id="status">Connecting...</p>
+    <div id="players">Players: 1</div>
+    <br>
+    <button id="exit" onclick="location.href='index.html'">
+        Leave Game
+    </button>
+</div>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script type="module" src="game.js"></script>
+
+</body>
+</html>

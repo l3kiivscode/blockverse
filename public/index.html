@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCKVERSE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <div class="logo">BLOCK<span>VERSE</span></div>
+    <input id="search" placeholder="Search games, players...">
+    <div class="account">
+        <button onclick="login()">Log In</button>
+        <button class="signup" onclick="login()">Sign Up</button>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <a href="#">🏠 Home</a>
+    <a href="#discover">🔎 Discover</a>
+    <a href="#avatar">👤 Avatar</a>
+    <a href="#friends">👥 Friends</a>
+    <a href="#inventory">🎒 Inventory</a>
+    <a href="#create">🛠 Create</a>
+    <a href="#profile">⚙ Settings</a>
+</aside>
+
+<main>
+<section class="welcome">
+    <h1>Welcome to Blockverse!</h1>
+    <p>Your imagination. Your world. Your adventure.</p>
+</section>
+
+<section id="discover">
+    <h2>🔥 Discover</h2>
+    <div class="games" id="games">
+
+        <div class="game" onclick="play('Block City')">
+            <div class="cover blue">🏙️</div>
+            <h3>Block City</h3>
+            <p>Explore a massive city!</p>
+            <span>▶ Play</span>
+        </div>
+
+        <div class="game" onclick="play('Obby World')">
+            <div class="cover purple">🏃</div>
+            <h3>Obby World</h3>
+            <p>Can you beat the obstacles?</p>
+            <span>▶ Play</span>
+        </div>
+
+        <div class="game" onclick="play('Build Simulator')">
+            <div class="cover green">🏗️</div>
+            <h3>Build Simulator</h3>
+            <p>Create your own world!</p>
+            <span>▶ Play</span>
+        </div>
+
+        <div class="game" onclick="play('Pet World')">
+            <div class="cover orange">🐶</div>
+            <h3>Pet World</h3>
+            <p>Discover cute companions!</p>
+            <span>▶ Play</span>
+        </div>
+
+    </div>
+</section>
+
+<section id="avatar">
+    <h2>👤 Your Avatar</h2>
+    <div class="panel">
+        <div class="avatar">🧍</div>
+        <p>Customize your character!</p>
+        <button onclick="alert('Avatar customization coming soon!')">
+            Customize Avatar
+        </button>
+    </div>
+</section>
+
+<section id="friends">
+    <h2>👥 Friends</h2>
+    <div class="panel">Your friends will appear here.</div>
+</section>
+
+<section id="inventory">
+    <h2>🎒 Inventory</h2>
+    <div class="panel">Your items will appear here.</div>
+</section>
+
+<section id="create">
+    <h2>🛠 Create</h2>
+    <div class="panel">
+        Create your own Blockverse experiences!
+        <br><br>
+        <button onclick="alert('Creator coming soon!')">
+            Start Creating
+        </button>
+    </div>
+</section>
+
+<section id="profile">
+    <h2>⚙ Profile</h2>
+    <div class="panel">
+        <p>Username: Guest</p>
+        <p>Platform: BLOCKVERSE</p>
+    </div>
+</section>
+</main>
+
+<div id="modal" class="modal">
+    <div class="modalbox">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2>Welcome to BLOCKVERSE</h2>
+        <input id="username" placeholder="Enter username">
+        <button class="signup" onclick="enter()">Continue</button>
+        <p id="message"></p>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

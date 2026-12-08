@@ -1,0 +1,274 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #111216;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+.topbar {
+    height: 70px;
+    background: #191a20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 10;
+    border-bottom: 1px solid #30313a;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #8b65ff;
+}
+
+.topbar input {
+    width: 35%;
+    padding: 12px 18px;
+    border: 1px solid #383943;
+    border-radius: 9px;
+    background: #25262d;
+    color: white;
+    outline: none;
+}
+
+button {
+    background: #30313a;
+    color: white;
+    border: none;
+    padding: 11px 17px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    filter: brightness(1.2);
+}
+
+.signup {
+    background: #8058ff;
+}
+
+.sidebar {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    bottom: 0;
+    width: 210px;
+    background: #191a20;
+    padding: 25px 15px;
+    border-right: 1px solid #30313a;
+}
+
+.sidebar a {
+    display: block;
+    text-decoration: none;
+    color: #b9bac5;
+    padding: 15px;
+    margin-bottom: 7px;
+    border-radius: 9px;
+    font-size: 15px;
+}
+
+.sidebar a:hover {
+    background: #30313a;
+    color: white;
+}
+
+main {
+    margin-left: 210px;
+    padding: 110px 35px 50px;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#392174,#6942bd,#242d68);
+    padding: 55px 40px;
+    border-radius: 18px;
+    margin-bottom: 40px;
+}
+
+.welcome h1 {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.welcome p {
+    color: #ded5ff;
+    font-size: 16px;
+}
+
+section {
+    margin-bottom: 45px;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 20px;
+}
+
+.game {
+    background: #1c1d24;
+    padding: 12px;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: .2s;
+    border: 1px solid #30313a;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    border-color: #8b65ff;
+}
+
+.cover {
+    height: 145px;
+    display: grid;
+    place-items: center;
+    font-size: 65px;
+    border-radius: 9px;
+    margin-bottom: 13px;
+}
+
+.blue { background: linear-gradient(135deg,#1678c8,#142c62); }
+.purple { background: linear-gradient(135deg,#9949e8,#39206e); }
+.green { background: linear-gradient(135deg,#16a36a,#174c3b); }
+.orange { background: linear-gradient(135deg,#ed8936,#853a22); }
+
+.game h3 {
+    margin-bottom: 8px;
+}
+
+.game p {
+    color: #9b9ca8;
+    font-size: 13px;
+    margin-bottom: 13px;
+}
+
+.game span {
+    color: #a98aff;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.panel {
+    background: #1c1d24;
+    border: 1px solid #30313a;
+    padding: 25px;
+    border-radius: 12px;
+    color: #c5c5d0;
+}
+
+.avatar {
+    font-size: 75px;
+    margin-bottom: 10px;
+}
+
+.panel button {
+    margin-top: 15px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: #000b;
+    align-items: center;
+    justify-content: center;
+}
+
+.modalbox {
+    width: 350px;
+    background: #20212a;
+    border: 1px solid #444;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+}
+
+.modalbox h2 {
+    margin-bottom: 20px;
+}
+
+.modalbox input {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    background: #30313a;
+    color: white;
+    border: 1px solid #555;
+    margin-bottom: 15px;
+}
+
+.modalbox .signup {
+    width: 100%;
+}
+
+.close {
+    float: right;
+    padding: 5px 10px;
+}
+
+#message {
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+@media(max-width:900px) {
+    .games {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .sidebar {
+        width: 150px;
+    }
+
+    main {
+        margin-left: 150px;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+@media(max-width:600px) {
+    .sidebar {
+        display: none;
+    }
+
+    main {
+        margin-left: 0;
+    }
+
+    .games {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 10px;
+    }
+
+    .topbar input {
+        width: 30%;
+    }
+}
