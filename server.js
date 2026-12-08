@@ -1,4 +1,3 @@
-
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -27,6 +26,7 @@ io.on("connection", (socket) => {
 
     socket.on("setName", (name) => {
         if (typeof name !== "string") return;
+
         players[socket.id].username =
             name.trim().slice(0, 20) || "Player";
 
@@ -38,19 +38,15 @@ io.on("connection", (socket) => {
 
         const { x, y, z } = position;
 
-        if (![x, y, z].every(
-            n => typeof n === "number" && Number.isFinite(n)
-        )) return;
+        if (![x, y, z].every(Number.isFinite)) return;
 
-        if (Math.abs(x) > 500 ||
-            Math.abs(y) > 100 ||
+        if (Math.abs(x) > 500 || Math.abs(y) > 100 ||
             Math.abs(z) > 500) return;
 
         Object.assign(players[socket.id], { x, y, z });
 
         socket.broadcast.emit("playerMoved", {
-            id: socket.id,
-            x, y, z
+            id: socket.id, x, y, z
         });
     });
 
@@ -61,7 +57,8 @@ io.on("connection", (socket) => {
     });
 });
 
-server.listen(3000, "0.0.0.0", () => {
-    console.log("BLOCKVERSE server running!");
-    console.log("Open http://localhost:3000");
+const PORT = process.env.PORT || 3000;
+
+server.listen(PORT, "0.0.0.0", () => {
+    console.log("BLOCKVERSE server running on port " + PORT);
 });
