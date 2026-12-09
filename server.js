@@ -131,13 +131,37 @@ app.post("/api/logout", (req, res) => {
     res.json({ success: true });
 });
 
+// VERIFY LOGIN BEFORE MULTIPLAYER CONNECTION
+io.use((socket, next) => {
+    const token = socket.handshake.auth?.token;
+    const userId = sessions.get(token);
+
+    if (!userId) {
+        return next(new Error("Please log in first."));
+    }
+
+    const user = db.prepare(
+        "SELECT id, username FROM users WHERE id = ?"
+    ).get(userId);
+
+    if (!user) {
+        sessions.delete(token);
+        return next(new Error("Account not found."));
+    }
+
+    socket.data.user = user;
+    next();
+});
+
 // MULTIPLAYER
 io.on("connection", (socket) => {
-    console.log("Player connected:", socket.id);
+    const user = socket.data.user;
+
+    console.log("Player connected:", user.username);
 
     players[socket.id] = {
         id: socket.id,
-        username: "Player",
+        username: user.username,
         x: 0,
         y: 0,
         z: 0
@@ -145,15 +169,6 @@ io.on("connection", (socket) => {
 
     socket.emit("currentPlayers", players);
     socket.broadcast.emit("newPlayer", players[socket.id]);
-
-    socket.on("setName", (name) => {
-        if (typeof name !== "string") return;
-
-        players[socket.id].username =
-            name.trim().slice(0, 20) || "Player";
-
-        io.emit("playerUpdated", players[socket.id]);
-    });
 
     socket.on("move", (position) => {
         if (!position) return;
@@ -176,7 +191,7 @@ io.on("connection", (socket) => {
     socket.on("disconnect", () => {
         delete players[socket.id];
         io.emit("playerLeft", socket.id);
-        console.log("Player disconnected:", socket.id);
+        console.log("Player disconnected:", user.username);
     });
 });
 
