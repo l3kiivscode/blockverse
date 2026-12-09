@@ -333,7 +333,11 @@ scene.add(me.root);
 me.root.position.set(0, 0, 8);
 
 // ==================== MULTIPLAYER ====================
-const socket = io();
+socket = io({
+    auth: {
+        token: token
+    }
+});
 const remote = {};
 
 function makeName(text) {
