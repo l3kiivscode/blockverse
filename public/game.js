@@ -333,6 +333,8 @@ scene.add(me.root);
 me.root.position.set(0, 0, 8);
 
 // ==================== MULTIPLAYER ====================
+const token = localStorage.getItem("blockverseToken");
+
 socket = io({
     auth: {
         token: token
