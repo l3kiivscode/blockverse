@@ -14,16 +14,38 @@ function closeModal() {
     $("modal").style.display = "none";
 }
 
+function updateAccount() {
+    const account = $("account");
+    account.replaceChildren();
+
+    const coins = document.createElement("span");
+    coins.id = "coinBalance";
+    coins.textContent = "🪙 " + (currentUser?.coins ?? 100);
+
+    const username = document.createElement("span");
+    username.textContent = currentUsername;
+
+    const logoutButton = document.createElement("button");
+    logoutButton.textContent = "Log Out";
+    logoutButton.onclick = logout;
+
+    account.append(coins, username, logoutButton);
+}
+
 function updateProfile(user) {
     currentUser = user;
     currentUsername = user.username;
 
     $("profileName").textContent = user.username;
     $("profileCoins").textContent = "🪙 " + user.coins + " Coins";
-    $("coinBalance").textContent = "🪙 " + user.coins;
 
-    if (typeof io === "function") {
-        if (!socket) socket = io();
+    updateAccount();
+
+    if (!socket && typeof io === "function") {
+        socket = io();
+    }
+
+    if (socket) {
         socket.emit("setName", user.username);
     }
 }
@@ -34,7 +56,7 @@ async function enter(mode) {
     const message = $("message");
 
     if (!/^[a-zA-Z0-9_]{3,20}$/.test(username)) {
-        message.textContent = "Username must be 3-20 letters, numbers or underscores.";
+        message.textContent = "Username must be 3-20 characters.";
         return;
     }
 
@@ -48,35 +70,31 @@ async function enter(mode) {
     try {
         const response = await fetch("/api/" + mode, {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
+            headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ username, password })
         });
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            message.textContent = data.message || "Something went wrong.";
+            message.textContent = data.message || "Login failed.";
             return;
         }
 
         localStorage.setItem("blockverseToken", data.token);
-
         updateProfile(data.user);
-        closeModal();
 
         $("password").value = "";
+        closeModal();
 
     } catch (error) {
-        message.textContent = "Cannot connect to BLOCKVERSE server.";
+        message.textContent = "Cannot connect to BLOCKVERSE.";
         console.error(error);
     }
 }
 
 async function loadProfile() {
     const token = localStorage.getItem("blockverseToken");
-
     if (!token) return;
 
     try {
@@ -116,12 +134,19 @@ async function logout() {
     }
 
     localStorage.removeItem("blockverseToken");
+
     currentUsername = "Guest";
     currentUser = null;
 
     $("profileName").textContent = "Guest";
     $("profileCoins").textContent = "🪙 100 Coins";
-    $("coinBalance").textContent = "🪙 100";
+
+    const account = $("account");
+    account.innerHTML = `
+        <span id="coinBalance">🪙 100</span>
+        <button onclick="login()">Log In</button>
+        <button class="signup" onclick="login()">Sign Up</button>
+    `;
 
     if (socket) {
         socket.disconnect();
