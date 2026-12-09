@@ -44,7 +44,6 @@ canvas{display:block}
  <div id="help" class="panel">WASD: Move · SPACE: Jump · SHIFT: Run · Mouse: Look · ESC: Pause</div>
 </div>
 
-<script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
 
 const scene = new THREE.Scene();
@@ -354,6 +353,7 @@ addEventListener("resize",()=>{
  camera.updateProjectionMatrix();
  renderer.setSize(innerWidth,innerHeight);
 });
-</script>
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script type="module" src="game.js"></script>
 </body>
 </html>
