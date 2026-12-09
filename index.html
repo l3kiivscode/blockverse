@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BLOCKVERSE — Play Beyond</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <a class="logo" href="#">BLOCK<span>VERSE</span></a>
+
+    <input id="search" placeholder="Search experiences...">
+
+    <div class="account" id="account">
+        <span id="coinBalance">🪙 100</span>
+        <button onclick="login()">Log In</button>
+        <button class="signup" onclick="login()">Sign Up</button>
+    </div>
+</header>
+
+<aside class="sidebar">
+    <a href="#home">🏠 Home</a>
+    <a href="#discover">🔎 Discover</a>
+    <a href="#avatar">👤 Avatar</a>
+    <a href="#friends">👥 Friends</a>
+    <a href="#inventory">🎒 Inventory</a>
+    <a href="#create">🛠 Create</a>
+    <a href="#profile">⚙ Settings</a>
+</aside>
+
+<main>
+
+<section class="welcome" id="home">
+    <div class="welcome-content">
+        <span class="eyebrow">YOUR NEXT ADVENTURE STARTS HERE</span>
+        <h1>PLAY BEYOND<br>YOUR IMAGINATION.</h1>
+        <p>Discover amazing worlds. Meet new players. Create your own adventures.</p>
+        <button class="hero-button" onclick="document.getElementById('discover').scrollIntoView({behavior:'smooth'})">
+            EXPLORE WORLDS →
+        </button>
+    </div>
+    <div class="hero-art">🌎</div>
+</section>
+
+<section id="discover">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">FIND YOUR NEXT WORLD</span>
+            <h2>Discover Experiences</h2>
+        </div>
+        <span class="small-label">ALL GAMES</span>
+    </div>
+
+    <div class="games" id="games">
+
+        <div class="game" onclick="play('Block City')">
+            <div class="cover blue">🏙️</div>
+            <div class="game-info">
+                <h3>Block City</h3>
+                <p>Explore a living city</p>
+                <span>▶ PLAY NOW</span>
+            </div>
+        </div>
+
+        <div class="game" onclick="play('Obby World')">
+            <div class="cover purple">🏃</div>
+            <div class="game-info">
+                <h3>Obby World</h3>
+                <p>Test your parkour skills</p>
+                <span>▶ PLAY NOW</span>
+            </div>
+        </div>
+
+        <div class="game" onclick="play('Build Simulator')">
+            <div class="cover green">🏗️</div>
+            <div class="game-info">
+                <h3>Build Simulator</h3>
+                <p>Build something incredible</p>
+                <span>▶ PLAY NOW</span>
+            </div>
+        </div>
+
+        <div class="game" onclick="play('Pet World')">
+            <div class="cover orange">🐶</div>
+            <div class="game-info">
+                <h3>Pet World</h3>
+                <p>Meet your new companions</p>
+                <span>▶ PLAY NOW</span>
+            </div>
+        </div>
+
+        <div class="game" onclick="play('Sky Islands')">
+            <div class="cover pink">☁️</div>
+            <div class="game-info">
+                <h3>Sky Islands</h3>
+                <p>Explore floating worlds</p>
+                <span>▶ COMING SOON</span>
+            </div>
+        </div>
+
+        <div class="game" onclick="play('Racing Legends')">
+            <div class="cover red">🏎️</div>
+            <div class="game-info">
+                <h3>Racing Legends</h3>
+                <p>Race against other players</p>
+                <span>▶ COMING SOON</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="avatar">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">MAKE IT YOURS</span>
+            <h2>Your Avatar</h2>
+        </div>
+    </div>
+    <div class="panel avatar-panel">
+        <div class="avatar-preview">🧍</div>
+        <div>
+            <h3>Your character. Your style.</h3>
+            <p>Build your identity in BLOCKVERSE.</p>
+            <button onclick="alert('Avatar editor is the next upgrade!')">CUSTOMIZE AVATAR</button>
+        </div>
+    </div>
+</section>
+
+<section id="friends">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">PLAY TOGETHER</span>
+            <h2>Your Friends</h2>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>👥 Your social world</h3>
+        <p id="friendsMessage">Your friends list will appear here.</p>
+        <button onclick="alert('Friend requests are coming in the next upgrade!')">FIND FRIENDS</button>
+    </div>
+</section>
+
+<section id="inventory">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR COLLECTION</span>
+            <h2>Inventory</h2>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>🎒 Your items</h3>
+        <p>Your accessories, outfits and collectibles will appear here.</p>
+    </div>
+</section>
+
+<section id="create">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">BUILD SOMETHING NEW</span>
+            <h2>Create</h2>
+        </div>
+    </div>
+    <div class="panel">
+        <h3>🛠 Become a creator</h3>
+        <p>Make your own experiences and share them with the community.</p>
+        <button onclick="alert('The creation studio is planned for a future upgrade!')">OPEN CREATOR</button>
+    </div>
+</section>
+
+<section id="profile">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">YOUR ACCOUNT</span>
+            <h2>Profile</h2>
+        </div>
+    </div>
+    <div class="panel">
+        <h3 id="profileName">Guest</h3>
+        <p>BLOCKVERSE Player</p>
+        <p id="profileCoins">🪙 100 Coins</p>
+    </div>
+</section>
+
+<footer>
+    <div class="logo">BLOCK<span>VERSE</span></div>
+    <p>Your imagination. Your world. Your adventure.</p>
+    <small>BLOCKVERSE © 2026</small>
+</footer>
+
+</main>
+
+<div id="modal" class="modal">
+    <div class="modalbox">
+        <button class="close" onclick="closeModal()">✕</button>
+        <h2>Welcome to BLOCKVERSE</h2>
+        <p>Create an account or log in to continue.</p>
+        <input id="username" placeholder="Username" maxlength="20">
+        <input id="password" type="password" placeholder="Password">
+        <button class="signup" onclick="enter('register')">CREATE ACCOUNT</button>
+        <button onclick="enter('login')">LOG IN</button>
+        <p id="message"></p>
+    </div>
+</div>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="main.js"></script>
+
+</body>
+</html>
+
