@@ -840,7 +840,7 @@ function animate() {
     camera.lookAt(target);
 
     // Multiplayer sync
-    if (++frame % 3 === 0 && socket.connected) {
+    if (++frame % 3 === 0 && socket && socket.connected) {
         socket.emit("move", {
             x: me.root.position.x,
             y: me.root.position.y,
